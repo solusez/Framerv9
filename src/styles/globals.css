@@ -1,0 +1,116 @@
+/**
+ * Global base styles for the reconstructed Framer page.
+ * Mirrors Framer's own document reset so the exported "Pure" components
+ * render exactly as on the published site.
+ */
+
+/* Design tokens, fonts and text-style presets extracted from the canvas. */
+@import "../framer/tokens.css";
+/* Responsive breakpoint helpers used by the responsive runtime. */
+@import "../framer/_responsive-runtime.css";
+
+/* Framer "extracted" variable for the CTA/footer section background that the
+   exporter left undefined (its fallback usages resolve to black). Without this
+   the whole dark CTA/footer frame renders transparent and its white text/
+   wordmark become invisible. */
+:root {
+  --123oimf: rgb(0, 0, 0);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+body {
+  background: #ffffff;
+  font-family: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Each exported section fills the viewport width and stacks in flow. */
+.lumier-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* Header floats over the hero as a centered glassy pill (published layout). */
+.lumier-nav {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.lumier-nav > * {
+  pointer-events: auto;
+}
+
+/* The CTA/footer is a fixed-width (1240px) export but the published section is
+   a full-bleed black band with centered content — wrap it accordingly. */
+.lumier-cta-wrap {
+  width: 100%;
+  background: #000;
+  display: flex;
+  justify-content: center;
+}
+
+/* The exported footer nav links carry the black text token; on the published
+   dark footer they are white. Restore that within the footer only. */
+.lumier-cta-wrap a[data-framer-name="Footer Button"],
+.lumier-cta-wrap a[data-framer-name="Footer Button"] .framer-text {
+  --framer-text-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Framer components ship with a transparent canvas; remove any default
+   link styling the runtime might not cover. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Scroll-reveal — mirrors Framer's fade + rise entrance. Driven by the
+   IntersectionObserver in FramerFixes (adds .is-revealed). The hard fallback
+   there also adds .is-revealed after a short delay so content never stays hidden. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

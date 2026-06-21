@@ -1,0 +1,27 @@
+{
+  "name": "lumier-framer-reconstruction",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Phase 1 — Lumier template reconstructed from the exported Framer code (Framer runtime + framer-motion).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@motionone/dom": "^10.18.0",
+    "@motionone/utils": "^10.18.0",
+    "framer-motion": "^11.18.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^5.4.11"
+  }
+}
