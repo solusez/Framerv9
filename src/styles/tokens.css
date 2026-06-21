@@ -1,0 +1,60 @@
+/* ==========================================================================
+   Lumier — design tokens (extracted from the Framer canvas)
+   Colors, typography scale, radii, spacing and breakpoints.
+   ========================================================================== */
+
+/* Fonts: Clash Display (display), Poppins (body), Bricolage Grotesque, Inter */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Bricolage+Grotesque:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  /* ---- Brand palette ---- */
+  --c-black: rgb(0, 0, 0);
+  --c-white: rgb(255, 255, 255);
+  --c-peach: rgb(255, 210, 167); /* primary accent / buttons */
+  --c-peach-soft: rgb(255, 235, 217);
+  --c-cream: rgb(250, 244, 237);
+  --c-cream-2: rgb(247, 248, 250);
+  --c-pink: rgb(255, 43, 93); /* É accent / highlights */
+  --c-red: rgb(255, 43, 43);
+  --c-orange: rgb(255, 138, 28);
+
+  /* ---- Neutrals ---- */
+  --c-ink: rgb(51, 51, 51); /* dark text */
+  --c-gray-600: rgb(102, 102, 102);
+  --c-gray-400: rgb(153, 153, 153);
+  --c-gray-200: rgb(226, 232, 240);
+  --c-gray-100: rgb(245, 245, 245);
+  --c-glass: rgba(255, 255, 255, 0.15);
+
+  /* ---- Typography ---- */
+  /* Section headings on the live site are Poppins 600; only the hero wordmark uses Clash Display. */
+  --font-display: "Poppins", "Inter", sans-serif;
+  --font-hero: "Clash Display", "Poppins", sans-serif;
+  --font-body: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-logo: "Bricolage Grotesque", serif;
+
+  /* ---- Radii ---- */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  /* ---- Layout ---- */
+  --container: 1240px;
+  --container-pad: 20px;
+  --section-pad-y: 120px;
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --section-pad-y: 90px;
+  }
+}
+@media (max-width: 809px) {
+  :root {
+    --container-pad: 20px;
+    --section-pad-y: 64px;
+  }
+}

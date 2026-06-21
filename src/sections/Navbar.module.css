@@ -1,0 +1,125 @@
+.header {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pill {
+  pointer-events: auto;
+  width: min(700px, calc(100% - 40px));
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 26px;
+  border-radius: 15px;
+  background: transparent;
+  transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+}
+.pill.scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-family: var(--font-logo);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.14em;
+  color: var(--c-white);
+  position: relative;
+  transition: color 0.3s ease;
+}
+.pill.scrolled .logo {
+  color: var(--c-black);
+}
+.accent {
+  position: relative;
+}
+.accent::after {
+  content: "";
+  position: absolute;
+  top: -0.42em;
+  left: 50%;
+  width: 9px;
+  height: 3px;
+  background: var(--c-pink);
+  border-radius: 2px;
+  transform: translateX(-60%) rotate(-20deg);
+}
+
+.links {
+  display: none;
+  gap: 28px;
+  font-size: 15px;
+  color: var(--c-white);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBtn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--c-white);
+  color: var(--c-black);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.25s ease, background 0.3s ease, border-color 0.3s ease;
+}
+.pill.scrolled .iconBtn {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: transparent;
+}
+.iconBtn:hover {
+  transform: translateY(-1px);
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-pill);
+  background: var(--c-black);
+  color: var(--c-white);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mobileMenu {
+  pointer-events: auto;
+  position: absolute;
+  top: 96px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(12px);
+}
+.mobileMenu a {
+  color: var(--c-white);
+  font-size: 17px;
+  padding: 10px 8px;
+}
